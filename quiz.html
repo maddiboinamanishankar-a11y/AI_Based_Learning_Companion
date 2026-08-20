@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ subject }} Quiz</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<nav><b>📝 {{ subject }} Quiz</b><a href="/dashboard">Dashboard</a></nav>
+<main>
+<h1>{{ subject }} Quiz</h1>
+<p>Select one answer for every question.</p>
+<form method="post" action="/submit_quiz" id="quizForm">
+<input type="hidden" name="subject" value="{{ subject }}">
+{% for i in range(questions|length) %}
+{% set q = questions[i] %}
+<div class="question">
+<h3>{{ i + 1 }}. {{ q[0] }}</h3>
+{% for option in q[1] %}
+<label><input type="radio" name="q{{ i }}" value="{{ loop.index0 }}" required> {{ option }}</label>
+{% endfor %}
+</div>
+{% endfor %}
+<button type="submit">Submit Quiz</button>
+</form>
+</main>
+</body>
+</html>

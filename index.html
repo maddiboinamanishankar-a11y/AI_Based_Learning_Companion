@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head><title>AI Learning Companion</title><link rel="stylesheet" href="/static/style.css"></head>
+<body class="landing">
+<div class="hero">
+  <h1>🤖 AI-Based Learning Companion</h1>
+  <p>Learn smarter with AI-powered study tools, quizzes and progress tracking.</p>
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  <div class="auth-grid">
+    <form method="post" action="/login" class="card">
+      <h2>Login</h2>
+      <input name="email" type="email" placeholder="Email" required>
+      <input name="password" type="password" placeholder="Password" required>
+      <button>Login</button>
+    </form>
+    <form method="post" action="/register" class="card">
+      <h2>Create Account</h2>
+      <input name="name" placeholder="Full name" required>
+      <input name="email" type="email" placeholder="Email" required>
+      <input name="password" type="password" placeholder="Password" required>
+      <button>Create Account</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>

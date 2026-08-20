@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><title>Study Notes</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<nav><b>📝 Study Notes</b><a href="/dashboard">Dashboard</a></nav>
+<main>
+<h1>My Study Notes</h1>
+<form method="post" class="card note-form">
+<input name="title" placeholder="Note title" required>
+<textarea name="content" placeholder="Write your notes..." required></textarea>
+<button>Save Note</button>
+</form>
+<div class="notes">
+{% for n in notes %}<div class="note"><h3>{{n.title}}</h3><p>{{n.content}}</p><small>{{n.created_at}}</small></div>
+{% else %}<p>No notes yet.</p>{% endfor %}
+</div>
+</main></body></html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head><title>Dashboard</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<nav><b>🤖 AI Learning Companion</b><span>Welcome, {{ user.name }} | <a href="/logout">Logout</a></span></nav>
+<main>
+<h1>Student Dashboard</h1>
+<div class="cards">
+  <div class="stat"><b>{{ average }}%</b><small>Average Score</small></div>
+  <div class="stat"><b>{{ rows|length }}</b><small>Quizzes Taken</small></div>
+  <div class="stat"><b>AI</b><small>Study Assistant</small></div>
+</div>
+<div class="grid">
+  <a class="feature" href="/chat">💬 <b>AI Chat Tutor</b><span>Ask learning questions</span></a>
+  <a class="feature" href="/quiz?subject=Python">🐍 <b>Python Quiz</b><span>Test your knowledge</span></a>
+  <a class="feature" href="/quiz?subject=AI">🧠 <b>AI Quiz</b><span>Practice artificial intelligence</span></a>
+  <a class="feature" href="/quiz?subject=Cloud">☁️ <b>Cloud Quiz</b><span>Practice cloud computing</span></a>
+  <a class="feature" href="/notes">📝 <b>Study Notes</b><span>Create and review notes</span></a>
+</div>
+<h2>Recent Quiz Results</h2>
+<table><tr><th>Subject</th><th>Score</th><th>Date</th></tr>
+{% for r in rows[:10] %}<tr><td>{{r.subject}}</td><td>{{r.score}} / {{r.total}}</td><td>{{r.created_at}}</td></tr>{% else %}<tr><td colspan="3">No quizzes yet.</td></tr>{% endfor %}
+</table>
+</main>
+</body>
+</html>
